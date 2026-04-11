@@ -1,0 +1,24 @@
+本次修改摘要：
+1. 对比算法改为四条：Max-RSS、LRST、Static-MADM、本文算法。
+2. 图1改为“平均垂直切换次数（次/UE）”。
+3. 乒乓切换统计收紧为较短窗口内的 A-B-A 回切事件。
+4. 通信中断判定改为：当前服务链路失效且不存在满足恢复门限的替代链路。
+5. 速度/用户数扫描脚本、出图脚本、图名和图例已同步更新。
+6. 清空旧 MasterResults 结果文件，避免旧结果干扰新实验。
+
+建议运行：
+Auto_Run_Speed.m
+Auto_Run_UserNum.m
+Auto_Run_Paper4.m
+7. 按论文要求将速度扫描范围统一为 10-60 km/h，终端数量扫描范围统一为 20-120。
+8. 同步修正 QuickCheck 脚本中的速度点与对比算法标签。
+9. 新增《Review_and_Modification_Notes_zh.md》，汇总算法可行性、指标口径和正文修改建议。
+
+10. 按论文最终口径，将速度维度第3个主指标由“通信中断概率”改为“切换失败率”。
+11. 用户数维度仅保留“平均切换时延”作为论文主图，并将固定速度调整为 30 km/h。
+12. 将 system_parameter.m 中的 Monte Carlo 轮数从 EPISODE=2 提高到 EPISODE=10，以增强统计稳定性。
+13. 同步更新总控脚本、绘图脚本、图文件名与 README 说明。
+
+14. system_parameter.m 新增 SCENARIO_MODE 开关，支持 corridor_overlap 与 sparse_5g_rural 两类场景。
+15. 速度扫描与用户数扫描脚本新增固定穿越距离 AUTO_FIXED_CROSSING_M，默认 800 m，避免不同速度下穿越距离不一致。
+16. 新增 Auto_Run_Speed_SparseSupplement.m，用于稀疏 5G/卫星兜底场景下的补充实验。

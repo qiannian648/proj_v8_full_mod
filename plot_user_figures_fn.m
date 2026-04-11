@@ -1,0 +1,51 @@
+function plot_user_figures_fn(baseFolder)
+if nargin < 1 || isempty(baseFolder)
+    baseFolder = 'MasterResults';
+end
+U = load(fullfile(baseFolder, 'summary_users.mat'));
+figDir = fullfile(baseFolder, 'figures_core');
+if ~exist(figDir, 'dir'); mkdir(figDir); end
+
+colors = [0.85 0.33 0.10; 0.47 0.67 0.19; 0.49 0.18 0.56; 0.00 0.45 0.74];
+markers = {'s','^','d','o'};
+legends_cn = {'Max-RSS','LRST','Static-MADM','本文算法'};
+
+make_cn_plot(U.user_list, U.avg_delay_users, legends_cn, colors, markers, ...
+    '终端数', '平均切换时延（ms）', '不同终端数下的平均切换时延', fullfile(figDir, '图4_平均切换时延_终端数.png'));
+
+fprintf('\n✅ 论文图4已导出到 %s\n', figDir);
+end
+
+function make_cn_plot(x, Y, legends_txt, colors, markers, xlab, ylab, titleTxt, outFile)
+cnFonts = {'Microsoft YaHei UI', 'Microsoft YaHei', 'SimHei', 'Microsoft JhengHei', 'SimSun-ExtB'};
+fontName = '';
+allFonts = listfonts;
+for k = 1:numel(cnFonts)
+    if any(strcmpi(allFonts, cnFonts{k}))
+        fontName = cnFonts{k};
+        break;
+    end
+end
+if isempty(fontName)
+    fontName = get(groot, 'defaultAxesFontName');
+end
+set(groot, 'defaultAxesFontName', fontName);
+set(groot, 'defaultTextFontName', fontName);
+
+f = figure('Color', 'w', 'Position', [100 100 760 500]); hold on;
+for i = 1:size(Y,1)
+    plot(x, Y(i,:), ['-' markers{i}], 'LineWidth', 1.8, 'MarkerSize', 7, ...
+        'Color', colors(i,:), 'MarkerFaceColor', 'w');
+end
+xlabel(xlab, 'FontSize', 12);
+ylabel(ylab, 'FontSize', 12);
+title(titleTxt, 'FontSize', 13, 'FontWeight', 'normal');
+legend(legends_txt, 'Location', 'northwest', 'FontSize', 11);
+set(gca, 'Box', 'on', 'LineWidth', 1, 'FontSize', 11, 'YGrid', 'on', ...
+    'GridAlpha', 0.18, 'TickDir', 'in');
+try
+    exportgraphics(f, outFile, 'Resolution', 300);
+catch
+    print(f, outFile, '-dpng', '-r300');
+end
+end
